@@ -1,6 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import { profile, caseStudies, packages, skills, experience } from '../data/profile';
+import { profile, caseStudies, packages, skills, experience, certifications, conferences } from '../data/profile';
 import { getOpenSourceStats } from '../lib/github';
 
 const stats = await getOpenSourceStats();
@@ -36,7 +36,12 @@ const featured = caseStudies.filter((study) => !study.draft);
             <p class="text-ink/60">{item.period}</p>
             <div>
               <h3 class="font-semibold">{item.title} · {item.org}</h3>
-              <p class="text-ink/80">{item.text}</p>
+              <p class="text-ink/80">{item.summary}</p>
+              {item.highlights.length > 0 && (
+                <ul class="mt-1 list-disc pl-5 text-ink/80">
+                  {item.highlights.map((highlight) => <li>{highlight}</li>)}
+                </ul>
+              )}
             </div>
           </li>
         ))}
@@ -77,6 +82,12 @@ const featured = caseStudies.filter((study) => !study.draft);
         </dl>
       </div>
       <div class="break-inside-avoid">
+        <h2 class="eyebrow mb-4">Certification</h2>
+        <ul class="mb-6 text-ink/80">
+          {certifications.map((cert) => <li>{cert.title}</li>)}
+        </ul>
+        <h2 class="eyebrow mb-4">Conferences</h2>
+        <p class="mb-6 text-ink/80">{conferences.join(', ')}</p>
         <h2 class="eyebrow mb-4">Languages</h2>
         <dl class="space-y-2">
           {profile.languages.map((language) => (

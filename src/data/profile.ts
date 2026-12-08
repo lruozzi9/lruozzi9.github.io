@@ -131,27 +131,71 @@ export const skills = [
   { group: 'AI', items: ['Claude Code', 'AI coding agents', 'Prompt & skill design'] },
 ];
 
-export const experience = [
+export type Experience = {
+  period: string;
+  title: string;
+  org: string;
+  orgUrl?: string;
+  summary: string;
+  highlights: string[];
+  stack: string[];
+};
+
+export const experience: Experience[] = [
   {
     period: '2020 — now',
     title: 'Software developer',
     org: 'Webgriffe',
     orgUrl: 'https://www.webgriffe.com',
-    text: 'Tailored B2B and B2C e-commerce on Sylius, Shopware and Symfony: replatforming, integrations with ERP, PIM, CRM and marketing tools, SEO and tracking, immutable infrastructure and CI/CD. Open-source author and maintainer of several Sylius plugins.',
+    summary:
+      'Italian agency building tailored B2B and B2C e-commerce. There are no project managers: developers own the relationship with the client, from the first call to production.',
+    highlights: [
+      '10–15 e-commerce projects over the years, several of them followed in parallel.',
+      'Main point of contact for clients: calls, requirements and follow-ups.',
+      'Technical lead on some projects, responsible for architecture and technical decisions.',
+      'Production support during business hours: monitoring and incident response.',
+      'Agile, ticket-based workflow.',
+    ],
+    stack: [],
   },
   {
     period: '2018 — 2020',
     title: 'Web developer',
     org: 'Multitraccia',
-    text: 'Maintained management software covering the full lifecycle of special-waste disposal across Italy, built with PHP, Laravel and CodeIgniter.',
+    summary:
+      'Web platform covering the full lifecycle of special-waste disposal across Italy, used both by companies delivering and collecting waste and by the system administrators.',
+    highlights: [
+      'One of three developers in a team of five to six people.',
+      'Worked across the whole codebase, building what administrators and users needed day by day.',
+    ],
+    stack: ['PHP', 'Laravel', 'CodeIgniter'],
+  },
+  {
+    period: 'Freelance',
+    title: 'Freelance developer',
+    org: 'Independent',
+    summary: 'Side work for my own clients, on stacks different from my day job.',
+    highlights: [
+      'An e-commerce with a gamified, crowd-funded purchase mechanic, built on ASP.NET and C#.',
+      'A Vue.js dashboard that imported car listings from AutoScout24 into a dealer’s showcase website.',
+    ],
+    stack: ['C#', 'ASP.NET', 'Vue.js'],
   },
   {
     period: '2012 — 2017',
     title: 'Diploma in IT & telecommunications',
     org: 'I.I.S. Blaise Pascal, Reggio Emilia',
-    text: 'Where it all started: programming fundamentals, networks and systems.',
+    summary: 'Where it all started: programming fundamentals, networks and systems.',
+    highlights: [],
+    stack: [],
   },
 ];
+
+export const certifications = [
+  { title: 'Shopware Certified Backend Developer', org: 'Shopware' },
+];
+
+export const conferences = ['phpday', 'SymfonyCon', 'SyliusCon'];
 
 export const now = [
   { title: 'AI-assisted development', text: 'Working with coding agents every day, and learning how models work under the hood.' },

@@ -4,7 +4,7 @@ import Github from '../components/icons/Github.astro';
 import Linkedin from '../components/icons/Linkedin.astro';
 import Mail from '../components/icons/Mail.astro';
 import ArrowUpRight from '../components/icons/ArrowUpRight.astro';
-import { profile, caseStudies, infrastructure, skills, experience, now } from '../data/profile';
+import { profile, caseStudies, infrastructure, skills, experience, certifications, conferences, now } from '../data/profile';
 import { getOpenSourceStats } from '../lib/github';
 import { getPackagesStats, formatCount } from '../lib/packagist';
 
@@ -157,20 +157,48 @@ const nav = [
       </div>
     </section>
 
-    <section id="experience">
-      <div class="mx-auto grid max-w-5xl gap-10 px-6 py-20 md:grid-cols-3">
-        <h2 class="section-title">Experience</h2>
-        <ol class="space-y-10 md:col-span-2">
+    <section id="experience" class="border-t border-ink/10">
+      <div class="mx-auto max-w-5xl px-6 py-20">
+        <p class="eyebrow mb-3">Career</p>
+        <h2 class="section-title mb-14">Experience</h2>
+        <ol class="relative space-y-14 border-l border-ink/15 pl-8 md:border-l-0 md:pl-0">
           {experience.map((item) => (
-            <li>
-              <p class="text-[14px] text-ink/60">{item.period}</p>
-              <h3 class="mt-1 font-serif text-[22px]">
-                {item.title} · {item.orgUrl ? <a href={item.orgUrl} class="link" rel="noopener" target="_blank">{item.org}</a> : item.org}
-              </h3>
-              <p class="mt-2 leading-relaxed text-ink/75">{item.text}</p>
+            <li class="relative grid gap-4 md:grid-cols-[10rem_1fr] md:gap-10">
+              <span class="absolute top-2 -left-[37px] size-2.5 rounded-full bg-wine md:hidden" aria-hidden="true"></span>
+              <p class="pt-1 text-[14px] font-medium uppercase tracking-widest text-ink/60">{item.period}</p>
+              <div class="md:border-l md:border-ink/15 md:pl-10">
+                <h3 class="font-serif text-[26px] leading-snug">{item.title}</h3>
+                <p class="mt-1 text-[16px] text-wine">
+                  {item.orgUrl ? <a href={item.orgUrl} class="link" rel="noopener" target="_blank">{item.org}</a> : item.org}
+                </p>
+                <p class="mt-4 text-[17px] leading-relaxed text-ink/80">{item.summary}</p>
+                {item.highlights.length > 0 && (
+                  <ul class="mt-5 space-y-3">
+                    {item.highlights.map((highlight) => (
+                      <li class="flex gap-3 leading-relaxed text-ink/75"><span class="mt-2.5 size-1.5 shrink-0 rounded-full bg-wine" aria-hidden="true"></span>{highlight}</li>
+                    ))}
+                  </ul>
+                )}
+                {item.stack.length > 0 && (
+                  <ul class="mt-6 flex flex-wrap gap-2" aria-label="Stack">
+                    {item.stack.map((tech) => <li class="rounded-full border border-ink/15 px-3 py-1 text-[13px] text-ink/70">{tech}</li>)}
+                  </ul>
+                )}
+              </div>
             </li>
           ))}
         </ol>
+
+        <dl class="mt-16 grid gap-8 border-t border-ink/10 pt-10 sm:grid-cols-2">
+          <div>
+            <dt class="eyebrow mb-2">Certification</dt>
+            {certifications.map((cert) => <dd class="font-serif text-[20px]">{cert.title}</dd>)}
+          </div>
+          <div>
+            <dt class="eyebrow mb-2">Conferences attended</dt>
+            <dd class="font-serif text-[20px]">{conferences.join(' · ')}</dd>
+          </div>
+        </dl>
       </div>
     </section>
 
