@@ -1,0 +1,132 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { person, packages, certifications, conferences } from '../data/shared';
+import { getContent, getUi, localizedPath, otherLang, type Lang } from '../i18n';
+import { getOpenSourceStats } from '../lib/github';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const c = getContent(lang);
+const t = getUi(lang);
+const switchTo = otherLang(lang);
+const stats = await getOpenSourceStats();
+const featured = c.caseStudies.filter((study) => !study.draft);
+const authored = packages.filter((pkg) => pkg.role !== 'contributor').map((pkg) => pkg.name);
+---
+<Layout title={`${person.name} — ${t.cv.title}`} description={c.meta.cvDescription} lang={lang} path="/cv/">
+  <div class="mx-auto flex max-w-[210mm] flex-wrap items-center justify-between gap-4 px-6 pt-6 print:hidden">
+    <a href={localizedPath(lang)} class="link py-2 text-[15px]">{t.cv.back}</a>
+    <div class="flex items-center gap-3">
+      <a href={localizedPath(switchTo, '/cv/')} hreflang={switchTo} lang={switchTo} class="rounded-full border border-ink/15 px-3 py-2 text-[13px] font-medium uppercase tracking-widest transition-colors hover:border-wine hover:text-wine" aria-label={t.switchLabel} title={t.switchLabel}>{switchTo}</a>
+      <button type="button" class="btn-primary" data-print>{t.cv.save}</button>
+    </div>
+  </div>
+
+  <main id="main" class="mx-auto my-6 max-w-[210mm] bg-white px-10 py-12 text-[14px] leading-relaxed shadow-sm print:my-0 print:px-0 print:py-0 print:shadow-none">
+    <header class="flex flex-wrap items-end justify-between gap-6 border-b-2 border-ink pb-6">
+      <div>
+        <h1 class="font-serif text-[40px] leading-none">{person.name}</h1>
+        <p class="mt-2 text-[17px] text-wine">{c.role}</p>
+      </div>
+      <ul class="text-right text-[13px] text-ink/75">
+        <li>{c.location}</li>
+        <li><a href={`mailto:${person.email}`}>{person.email}</a></li>
+        <li><a href={person.links.linkedin}>{person.links.linkedin.replace('https://www.', '')}</a></li>
+        <li><a href={person.links.github}>{person.links.github.replace('https://', '')}</a></li>
+      </ul>
+    </header>
+
+    <p class="mt-6 text-[15px]">{c.intro}</p>
+
+    <section class="mt-8">
+      <h2 class="eyebrow mb-4">{t.cv.experience}</h2>
+      <ol class="space-y-4">
+        {c.experience.map((item) => (
+          <li class="grid grid-cols-[7rem_1fr] gap-4 break-inside-avoid">
+            <p class="text-ink/60">{item.period}</p>
+            <div>
+              <h3 class="font-semibold">{item.title} · {item.org}</h3>
+              <p class="text-ink/80">{item.summary}</p>
+              {item.highlights.length > 0 && (
+                <ul class="mt-1 list-disc pl-5 text-ink/80">
+                  {item.highlights.map((highlight) => <li>{highlight}</li>)}
+                </ul>
+              )}
+            </div>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <section class="mt-8">
+      <h2 class="eyebrow mb-4">{t.cv.projects}</h2>
+      <ul class="space-y-4">
+        {featured.map((study) => (
+          <li class="break-inside-avoid">
+            <h3 class="font-semibold">{study.client} <span class="font-normal text-ink/60">— {study.platform}, {study.sector}</span></h3>
+            <p class="text-ink/80">{study.summary}</p>
+            <ul class="mt-1 list-disc pl-5 text-ink/80">
+              {study.highlights.map((highlight) => <li>{highlight}</li>)}
+            </ul>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="mt-8 break-inside-avoid">
+      <h2 class="eyebrow mb-4">{t.cv.openSource}</h2>
+      <p class="text-ink/80">{t.cv.openSourceText(stats.syliusCoreMerged, stats.externalMerged)}</p>
+      <p class="mt-2 text-ink/80">{t.cv.authorOf}: {authored.join(', ')}.</p>
+    </section>
+
+    <section class="mt-8 grid gap-8 sm:grid-cols-2 print:grid-cols-2">
+      <div class="break-inside-avoid">
+        <h2 class="eyebrow mb-4">{t.cv.skills}</h2>
+        <dl class="space-y-2">
+          {c.skills.map((skill) => (
+            <div>
+              <dt class="font-semibold">{skill.group}</dt>
+              <dd class="text-ink/80">{skill.items.join(', ')}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+      <div class="break-inside-avoid">
+        <h2 class="eyebrow mb-4">{t.cv.certification}</h2>
+        <ul class="mb-6 text-ink/80">
+          {certifications.map((cert) => <li>{cert}</li>)}
+        </ul>
+        <h2 class="eyebrow mb-4">{t.cv.conferences}</h2>
+        <p class="mb-6 text-ink/80">{conferences.join(', ')}</p>
+        <h2 class="eyebrow mb-4">{t.cv.languages}</h2>
+        <dl class="space-y-2">
+          {c.languages.map((language) => (
+            <div>
+              <dt class="font-semibold">{language.name}</dt>
+              <dd class="text-ink/80">{language.level}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    document.querySelector('[data-print]')?.addEventListener('click', () => window.print());
+  </script>
+</Layout>
+
+<style is:global>
+  @page {
+    size: A4;
+    margin: 14mm;
+  }
+  @media print {
+    body {
+      background: white;
+    }
+  }
+</style>

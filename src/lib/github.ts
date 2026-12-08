@@ -1,4 +1,4 @@
-import { profile } from '../data/profile';
+import { person } from '../data/shared';
 
 export type RepoContribution = {
   repo: string;
@@ -48,7 +48,7 @@ export function getOpenSourceStats(): Promise<OpenSourceStats> {
 async function load(): Promise<OpenSourceStats> {
   try {
     const items = await searchMergedPrs(
-      `author:${profile.github} type:pr is:merged -org:webgriffe -user:${profile.github}`,
+      `author:${person.github} type:pr is:merged -org:webgriffe -user:${person.github}`,
     );
     const byRepo = new Map<string, RepoContribution>();
     for (const item of items) {

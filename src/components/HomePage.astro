@@ -1,0 +1,259 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Github from './icons/Github.astro';
+import Linkedin from './icons/Linkedin.astro';
+import Mail from './icons/Mail.astro';
+import ArrowUpRight from './icons/ArrowUpRight.astro';
+import { person, certifications, conferences } from '../data/shared';
+import { getContent, getUi, localizedPath, otherLang, type Lang } from '../i18n';
+import { getOpenSourceStats } from '../lib/github';
+import { getPackagesStats, formatCount } from '../lib/packagist';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const c = getContent(lang);
+const t = getUi(lang);
+const switchTo = otherLang(lang);
+const stats = await getOpenSourceStats();
+const packagesStats = await getPackagesStats();
+const visibleCaseStudies = c.caseStudies.filter((study) => import.meta.env.DEV || !study.draft);
+const nav = [
+  { href: '#work', label: t.nav.work },
+  { href: '#open-source', label: t.nav.openSource },
+  { href: '#experience', label: t.nav.experience },
+  { href: localizedPath(lang, '/cv/'), label: t.nav.cv },
+];
+---
+<Layout title={`${person.name} — ${c.role}`} description={c.meta.description} lang={lang} path="/">
+  <header class="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-2 px-6 py-6">
+    <a href={localizedPath(lang)} class="py-2 font-serif text-[20px] font-semibold">{person.name}</a>
+    <nav aria-label={lang === 'it' ? 'Principale' : 'Main'} class="-mx-3 flex flex-wrap items-center text-[15px] text-ink/70">
+      {nav.map((item) => <a href={item.href} class="px-3 py-2 transition-colors hover:text-wine">{item.label}</a>)}
+      <a href={localizedPath(switchTo)} hreflang={switchTo} lang={switchTo} class="ml-1 rounded-full border border-ink/15 px-3 py-1 text-[13px] font-medium uppercase tracking-widest transition-colors hover:border-wine hover:text-wine" aria-label={t.switchLabel} title={t.switchLabel}>{switchTo}</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="mx-auto max-w-5xl px-6 pt-12 pb-24 md:pt-20">
+      <p class="eyebrow mb-6">{c.role} · {c.location}</p>
+      <h1 class="max-w-3xl font-serif text-[clamp(2.5rem,6vw,4.5rem)] leading-tight">{c.headline}</h1>
+      <p class="mt-8 max-w-2xl text-[18px] leading-relaxed text-ink/75">{c.intro}</p>
+      <div class="mt-10 flex flex-wrap gap-4">
+        <a href="#contact" class="btn-primary">{t.cta.contact}</a>
+        <a href="#work" class="btn-secondary">{t.cta.work}</a>
+      </div>
+    </section>
+
+    <section id="about" class="border-t border-ink/10">
+      <div class="mx-auto grid max-w-5xl gap-10 px-6 py-20 md:grid-cols-3">
+        <h2 class="section-title">{t.sections.about}</h2>
+        <div class="space-y-5 text-[17px] leading-relaxed text-ink/80 md:col-span-2">
+          {c.about.map((paragraph) => <p>{paragraph}</p>)}
+          <p class="text-ink/60">{c.personal}</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="work" class="border-t border-ink/10">
+      <div class="mx-auto max-w-5xl px-6 py-20">
+        <p class="eyebrow mb-3">{t.sections.workEyebrow}</p>
+        <h2 class="section-title mb-14">{t.sections.work}</h2>
+        <div class="space-y-16">
+          {visibleCaseStudies.map((study) => (
+            <article class="grid gap-6 md:grid-cols-3">
+              <div>
+                <p class="mb-2 text-[13px] uppercase tracking-widest text-ink/60">{study.platform} · {study.sector}</p>
+                <h3 class="font-serif text-[30px]">{study.client}{study.draft && <span class="ml-2 align-middle text-[13px] text-wine">({t.draft})</span>}</h3>
+                <a href={study.url} class="link mt-2 inline-flex items-center gap-1 py-1 text-[14px] text-ink/70" rel="noopener" target="_blank">
+                  {study.url.replace(/^https:\/\/(www\.)?/, '')}<ArrowUpRight class="size-[14px]" />
+                </a>
+              </div>
+              <div class="md:col-span-2">
+                <p class="text-[17px] leading-relaxed text-ink/80">{study.summary}</p>
+                {study.highlights.length > 0 && (
+                  <ul class="mt-6 space-y-3">
+                    {study.highlights.map((highlight) => (
+                      <li class="flex gap-3 leading-relaxed text-ink/75"><span class="mt-2.5 size-1.5 shrink-0 rounded-full bg-wine" aria-hidden="true"></span>{highlight}</li>
+                    ))}
+                  </ul>
+                )}
+                <ul class="mt-6 flex flex-wrap gap-2" aria-label="Stack">
+                  {study.stack.map((item) => <li class="rounded-full border border-ink/15 px-3 py-1 text-[13px] text-ink/70">{item}</li>)}
+                </ul>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section id="open-source" class="bg-ink text-paper">
+      <div class="mx-auto max-w-5xl px-6 py-20">
+        <p class="mb-3 text-[13px] font-medium uppercase tracking-widest text-paper/60">{t.sections.openSourceEyebrow}</p>
+        <h2 class="section-title mb-12">{t.sections.openSource}</h2>
+        <dl class="grid gap-8 border-b border-paper/15 pb-14 sm:grid-cols-2 lg:grid-cols-4">
+          <div class="flex flex-col-reverse gap-2">
+            <dt class="text-paper/70">{t.stats.syliusCore}</dt>
+            <dd class="font-serif text-[52px] leading-none">{stats.syliusCoreMerged}</dd>
+          </div>
+          <div class="flex flex-col-reverse gap-2">
+            <dt class="text-paper/70">{t.stats.phpstan}</dt>
+            <dd class="font-serif text-[52px] leading-none">2 → 6</dd>
+          </div>
+          <div class="flex flex-col-reverse gap-2">
+            <dt class="text-paper/70">{t.stats.external}</dt>
+            <dd class="font-serif text-[52px] leading-none">{stats.externalMerged}</dd>
+          </div>
+          {packagesStats.totalDownloads > 0 && (
+            <div class="flex flex-col-reverse gap-2">
+              <dt class="text-paper/70">{t.stats.installs}</dt>
+              <dd class="font-serif text-[52px] leading-none">{formatCount(packagesStats.totalDownloads)}+</dd>
+            </div>
+          )}
+        </dl>
+
+        <h3 class="mt-14 mb-2 font-serif text-[24px]">{t.packagesTitle}</h3>
+        <p class="mb-8 text-[15px] text-paper/60">{t.packagesSubtitle}</p>
+        <ul class="grid gap-x-10 gap-y-2 md:grid-cols-2">
+          {packagesStats.packages.map((pkg) => (
+            <li>
+              <a href={`https://github.com/${pkg.repo}`} class="group block rounded-lg py-3 transition-colors" rel="noopener" target="_blank">
+                <span class="flex items-center gap-2 font-medium underline-offset-4 group-hover:underline">{pkg.name}<ArrowUpRight class="size-[14px] opacity-60" /></span>
+                <span class="mt-1 block text-[15px] text-paper/70">{c.packageDescriptions[pkg.packagist]}</span>
+                <span class="mt-1 flex flex-wrap gap-x-3 text-[13px] uppercase tracking-widest text-paper/50">
+                  <span>{t.roles[pkg.role]}</span>
+                  {pkg.downloads !== undefined && <span>{formatCount(pkg.downloads)} {t.installs}</span>}
+                  {pkg.stars ? <span>★ {pkg.stars}</span> : null}
+                </span>
+              </a>
+            </li>
+          ))}
+        </ul>
+
+        {stats.repos.length > 0 && (
+          <>
+            <h3 class="mt-14 mb-6 font-serif text-[24px]">{t.upstream}</h3>
+            <ul class="flex flex-wrap gap-2">
+              {stats.repos.map((repo) => (
+                <li>
+                  <a href={repo.url} class="inline-flex items-center gap-2 rounded-full border border-paper/20 px-4 py-2 text-[14px] transition-colors hover:border-paper" rel="noopener" target="_blank">
+                    {repo.repo}<span class="text-paper/50">{repo.prs.length}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </>
+        )}
+      </div>
+    </section>
+
+    <section id="infrastructure" class="border-b border-ink/10">
+      <div class="mx-auto max-w-5xl px-6 py-20">
+        <p class="eyebrow mb-3">{t.sections.infrastructureEyebrow}</p>
+        <h2 class="section-title mb-6">{t.sections.infrastructure}</h2>
+        <p class="mb-12 max-w-2xl text-[17px] leading-relaxed text-ink/75">{c.infrastructure.summary}</p>
+        <ol class="grid gap-8 md:grid-cols-4">
+          {c.infrastructure.steps.map((step, index) => (
+            <li class="border-t-2 border-wine pt-4">
+              <p class="text-[13px] text-ink/50">0{index + 1}</p>
+              <h3 class="mt-1 mb-2 font-serif text-[22px]">{step.title}</h3>
+              <p class="leading-relaxed text-ink/75">{step.text}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+
+    <section id="experience" class="border-t border-ink/10">
+      <div class="mx-auto max-w-5xl px-6 py-20">
+        <p class="eyebrow mb-3">{t.sections.experienceEyebrow}</p>
+        <h2 class="section-title mb-14">{t.sections.experience}</h2>
+        <ol class="relative space-y-14 border-l border-ink/15 pl-8 md:border-l-0 md:pl-0">
+          {c.experience.map((item) => (
+            <li class="relative grid gap-4 md:grid-cols-[10rem_1fr] md:gap-10">
+              <span class="absolute top-2 -left-[37px] size-2.5 rounded-full bg-wine md:hidden" aria-hidden="true"></span>
+              <p class="pt-1 text-[14px] font-medium uppercase tracking-widest text-ink/60">{item.period}</p>
+              <div class="md:border-l md:border-ink/15 md:pl-10">
+                <h3 class="font-serif text-[26px] leading-snug">{item.title}</h3>
+                <p class="mt-1 text-[16px] text-wine">
+                  {item.orgUrl ? <a href={item.orgUrl} class="link" rel="noopener" target="_blank">{item.org}</a> : item.org}
+                </p>
+                <p class="mt-4 text-[17px] leading-relaxed text-ink/80">{item.summary}</p>
+                {item.highlights.length > 0 && (
+                  <ul class="mt-5 space-y-3">
+                    {item.highlights.map((highlight) => (
+                      <li class="flex gap-3 leading-relaxed text-ink/75"><span class="mt-2.5 size-1.5 shrink-0 rounded-full bg-wine" aria-hidden="true"></span>{highlight}</li>
+                    ))}
+                  </ul>
+                )}
+                {item.stack.length > 0 && (
+                  <ul class="mt-6 flex flex-wrap gap-2" aria-label="Stack">
+                    {item.stack.map((tech) => <li class="rounded-full border border-ink/15 px-3 py-1 text-[13px] text-ink/70">{tech}</li>)}
+                  </ul>
+                )}
+              </div>
+            </li>
+          ))}
+        </ol>
+
+        <dl class="mt-16 grid gap-8 border-t border-ink/10 pt-10 sm:grid-cols-2">
+          <div>
+            <dt class="eyebrow mb-2">{t.certification}</dt>
+            {certifications.map((cert) => <dd class="font-serif text-[20px]">{cert}</dd>)}
+          </div>
+          <div>
+            <dt class="eyebrow mb-2">{t.conferences}</dt>
+            <dd class="font-serif text-[20px]">{conferences.join(' · ')}</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <section id="skills" class="border-t border-ink/10">
+      <div class="mx-auto grid max-w-5xl gap-10 px-6 py-20 md:grid-cols-3">
+        <h2 class="section-title">{t.sections.toolbox}</h2>
+        <dl class="grid gap-8 sm:grid-cols-2 md:col-span-2">
+          {c.skills.map((skill) => (
+            <div>
+              <dt class="eyebrow mb-2">{skill.group}</dt>
+              <dd class="leading-relaxed text-ink/80">{skill.items.join(' · ')}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </section>
+
+    <section id="now" class="border-t border-ink/10">
+      <div class="mx-auto grid max-w-5xl gap-10 px-6 py-20 md:grid-cols-3">
+        <h2 class="section-title">{t.sections.now}</h2>
+        <ul class="space-y-6 md:col-span-2">
+          {c.now.map((item) => (
+            <li>
+              <h3 class="font-serif text-[20px]">{item.title}</h3>
+              <p class="mt-1 leading-relaxed text-ink/75">{item.text}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <section id="contact" class="bg-wine text-paper">
+      <div class="mx-auto max-w-5xl px-6 py-20">
+        <h2 class="max-w-2xl font-serif text-[clamp(2rem,4vw,3rem)] leading-tight">{t.sections.contact}</h2>
+        <ul class="mt-10 flex flex-wrap gap-4">
+          <li><a href={`mailto:${person.email}`} class="inline-flex items-center gap-2 rounded-full bg-paper px-6 py-3 text-[15px] font-medium text-wine transition-colors hover:bg-ink hover:text-paper focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-paper"><Mail class="size-[18px]" />{person.email}</a></li>
+          <li><a href={person.links.linkedin} class="inline-flex size-12 items-center justify-center rounded-full border border-paper/30 transition-colors hover:border-paper" aria-label="LinkedIn" title="LinkedIn" rel="noopener" target="_blank"><Linkedin /></a></li>
+          <li><a href={person.links.github} class="inline-flex size-12 items-center justify-center rounded-full border border-paper/30 transition-colors hover:border-paper" aria-label="GitHub" title="GitHub" rel="noopener" target="_blank"><Github /></a></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="mx-auto flex max-w-5xl flex-wrap justify-between gap-4 px-6 py-10 text-[14px] text-ink/60">
+    <p>{t.footer}</p>
+    <p>© {new Date().getFullYear()} {person.name}</p>
+  </footer>
+</Layout>

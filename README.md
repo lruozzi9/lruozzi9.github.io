@@ -8,5 +8,5 @@ npm run dev     # http://localhost:4321
 npm run build   # static output in dist/
 ```
 
-Content lives in `src/data/profile.ts`; the home page and the printable CV at `/cv/` both read from it.
+Texts live in `src/data/en.ts` and `src/data/it.ts` (shared data in `src/data/shared.ts`); English is served at `/` and `/cv/`, Italian at `/it/` and `/it/cv/`.
 Open-source stats are fetched from the GitHub API at build time (set `GITHUB_TOKEN` to avoid rate limits).

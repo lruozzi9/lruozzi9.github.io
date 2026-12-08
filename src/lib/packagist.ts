@@ -1,4 +1,4 @@
-import { packages, type Package } from '../data/profile';
+import { packages, type Package } from '../data/shared';
 
 export type PackageWithStats = Package & {
   downloads?: number;
