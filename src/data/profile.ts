@@ -1,0 +1,151 @@
+export const profile = {
+  name: 'Lorenzo Ruozzi',
+  role: 'Backend & DevOps engineer',
+  location: 'Reggio Emilia, Italy',
+  email: 'lruozzi@outlook.it',
+  github: 'lruozzi9',
+  links: {
+    github: 'https://github.com/lruozzi9',
+    linkedin: 'https://www.linkedin.com/in/lruozzi/',
+  },
+  headline: 'I build e‑commerce that is fast, integrated and easy to run.',
+  intro:
+    'Ten years of PHP, from Symfony to Sylius and Shopware. Replatforming, ERP and PIM integrations, immutable cloud infrastructure — and a steady stream of open source along the way.',
+  about: [
+    'I’m a software developer at Webgriffe, an Italian agency building tailored B2B and B2C e-commerce. I move old stores to modern platforms, connect them to the systems around them — ERP, PIM, CRM, BI, email marketing — and take care of the infrastructure they run on.',
+    'I care about how code is shaped. Where the project allows it I follow Domain-Driven Design and a hexagonal architecture: the domain is plain PHP, independent from any framework and covered by unit tests, while Symfony, Doctrine and external services live at the edges as adapters. Static analysis and automated refactoring keep it that way over time.',
+    'I like pragmatic choices: the simplest tool that solves the problem, measured and maintainable. These days AI coding agents are part of my daily work, and applied AI is where I want to grow next.',
+    'I do my best work in teams built on trust and results rather than on counting hours. Remote or hybrid, in Italian or English.',
+  ],
+  personal:
+    'Off the keyboard: music, films, home-automation tinkering, mountains and sea — and a family vineyard in the Emilian countryside, where our Lambrusco comes from.',
+  languages: [
+    { name: 'Italian', level: 'Native' },
+    { name: 'English', level: 'Professional working proficiency' },
+  ],
+};
+
+export type CaseStudy = {
+  client: string;
+  url: string;
+  platform: string;
+  sector: string;
+  summary: string;
+  highlights: string[];
+  stack: string[];
+  draft?: boolean;
+};
+
+export const caseStudies: CaseStudy[] = [
+  {
+    client: 'Sun68',
+    url: 'https://sun68.com',
+    platform: 'Shopware 6',
+    sector: 'Fashion · B2C',
+    summary:
+      'Replatforming of an international fashion store from Magento to Shopware 6, in a team of two backend and one frontend developer. I adapted the platform to the merchant’s workflows and helped port the original theme.',
+    highlights: [
+      'Built a reusable catalog-promotion plugin — a feature Shopware lacks natively — on top of the Rule Builder. A hash of the active promotions lets a frequent cron skip work when nothing changed; repricing runs asynchronously in batches on Symfony Messenger.',
+      'Automatic Omnibus price calculation, required by EU pricing rules.',
+      'Faster storefront and back office for the merchant’s operators.',
+    ],
+    stack: ['Shopware 6', 'Symfony', 'Messenger'],
+  },
+  {
+    client: 'Tosingraf',
+    url: 'https://www.tosingraf.com',
+    platform: 'Sylius',
+    sector: 'Printing supplies · B2B',
+    summary:
+      'A B2B store on Sylius built around how business customers actually buy: negotiated prices, large quantities and repeat orders.',
+    highlights: [
+      'Pricing engine that resolves the price per customer and per product type, on top of Sylius’ standard channel pricing.',
+      'Tier prices: the unit price drops as the ordered quantity grows.',
+      'Quick order: customers add dozens of items at once by typing product codes or uploading a file.',
+      'Personalised quotes generated from the store, for orders that need a tailored offer.',
+    ],
+    stack: ['Sylius', 'Symfony'],
+  },
+  {
+    client: 'Midland Europe',
+    url: 'https://www.midlandeurope.com',
+    platform: 'Sylius',
+    sector: 'Electronics · B2C',
+    summary:
+      'A consumer store on Sylius that sits at the centre of several external services: content, product data and search each come from a dedicated system.',
+    highlights: [
+      'Editorial content managed in Contentful, a headless CMS, and rendered inside the store.',
+      'Product catalog synchronised from Akeneo PIM.',
+      'Product bundles sold as a single item.',
+      'Search and product recommendations powered by Clerk.io’s AI algorithms.',
+    ],
+    stack: ['Sylius', 'Symfony', 'Contentful', 'Akeneo', 'Clerk.io'],
+  },
+];
+
+export type Plugin = {
+  name: string;
+  repo: string;
+  description: string;
+  share: string;
+};
+
+export const plugins: Plugin[] = [
+  { name: 'Elasticsearch', repo: 'webgriffe/SyliusElasticsearchPlugin', description: 'Elasticsearch-powered catalog search for Sylius.', share: 'Main author' },
+  { name: 'ActiveCampaign', repo: 'webgriffe/SyliusActiveCampaignPlugin', description: 'Marketing automation: syncs customers, carts and orders with ActiveCampaign.', share: 'Main author' },
+  { name: 'Akeneo', repo: 'webgriffe/SyliusAkeneoPlugin', description: 'Imports products and catalog data from Akeneo PIM.', share: 'Maintainer' },
+  { name: 'Klarna Payments', repo: 'webgriffe/SyliusKlarnaPaymentsPlugin', description: 'Klarna checkout payment integration.', share: 'Author' },
+  { name: 'HeyLight', repo: 'webgriffe/SyliusHeyLightPlugin', description: 'HeyLight buy-now-pay-later payment integration.', share: 'Author' },
+  { name: 'Nexi', repo: 'webgriffe/SyliusNexiPlugin', description: 'Nexi payment gateway integration.', share: 'Main author' },
+  { name: 'Payum Lock Request', repo: 'webgriffe/PayumLockRequestExtension', description: 'Payum extension that locks concurrent payment requests.', share: 'Author' },
+];
+
+export const infrastructure = {
+  summary:
+    'Every project runs on immutable cloud machines: images are baked, never patched in place, and the whole environment is described in code.',
+  steps: [
+    { title: 'Build', text: 'Packer bakes versioned server images, fully provisioned in code.' },
+    { title: 'Provision', text: 'Terraform creates servers, databases and networking on the cloud provider.' },
+    { title: 'Ship', text: 'A CI pipeline runs the test suite on every change; staging deploys automatically, production releases with one command.' },
+    { title: 'Run', text: 'Web server, database, cache and search engine behind a CDN, with application performance monitoring.' },
+  ],
+};
+
+export const skills = [
+  { group: 'Languages', items: ['PHP', 'JavaScript', 'SQL', 'Bash'] },
+  { group: 'Frameworks & platforms', items: ['Symfony', 'Sylius', 'Shopware 6', 'API Platform', 'Doctrine', 'Payum', 'Laravel'] },
+  { group: 'Infrastructure', items: ['Terraform', 'Packer', 'Ansible', 'DigitalOcean', 'Cloudflare', 'Caddy', 'Nginx', 'GitHub Actions', 'Deployer', 'New Relic'] },
+  { group: 'Data & search', items: ['MySQL', 'Redis', 'Elasticsearch', 'OpenSearch'] },
+  { group: 'Testing & quality', items: ['PHPUnit', 'Behat', 'phpspec', 'PHPStan', 'Psalm', 'Rector', 'ECS'] },
+  { group: 'Architecture', items: ['Domain-Driven Design', 'Hexagonal architecture'] },
+  { group: 'Developer tooling', items: ['Castor', 'Composer', 'Git'] },
+  { group: 'AI', items: ['Claude Code', 'AI coding agents', 'Prompt & skill design'] },
+];
+
+export const experience = [
+  {
+    period: '2020 — now',
+    title: 'Software developer',
+    org: 'Webgriffe',
+    orgUrl: 'https://www.webgriffe.com',
+    text: 'Tailored B2B and B2C e-commerce on Sylius, Shopware and Symfony: replatforming, integrations with ERP, PIM, CRM and marketing tools, SEO and tracking, immutable infrastructure and CI/CD. Open-source author and maintainer of several Sylius plugins.',
+  },
+  {
+    period: '2018 — 2020',
+    title: 'Web developer',
+    org: 'Multitraccia',
+    text: 'Maintained management software covering the full lifecycle of special-waste disposal across Italy, built with PHP, Laravel and CodeIgniter.',
+  },
+  {
+    period: '2012 — 2017',
+    title: 'Diploma in IT & telecommunications',
+    org: 'I.I.S. Blaise Pascal, Reggio Emilia',
+    text: 'Where it all started: programming fundamentals, networks and systems.',
+  },
+];
+
+export const now = [
+  { title: 'AI-assisted development', text: 'Working with coding agents every day, and learning how models work under the hood.' },
+  { title: 'FrankenPHP', text: 'Testing worker mode on real Symfony apps, waiting for platform and APM support before production.' },
+  { title: 'Nanoleaf × Spotify', text: 'A side project to sync the light panels at home with the music that’s playing.' },
+];

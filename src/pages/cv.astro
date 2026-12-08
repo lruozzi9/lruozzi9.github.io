@@ -1,0 +1,108 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { profile, caseStudies, plugins, skills, experience } from '../data/profile';
+import { getOpenSourceStats } from '../lib/github';
+
+const stats = await getOpenSourceStats();
+const featured = caseStudies.filter((study) => !study.draft);
+---
+<Layout title={`${profile.name} — CV`} description={`Curriculum vitae of ${profile.name}, ${profile.role}.`}>
+  <div class="mx-auto flex max-w-[210mm] justify-between px-6 pt-6 print:hidden">
+    <a href="/" class="link py-2 text-[15px]">← Back to site</a>
+    <button type="button" class="btn-primary" data-print>Save as PDF</button>
+  </div>
+
+  <main id="main" class="mx-auto my-6 max-w-[210mm] bg-white px-10 py-12 text-[14px] leading-relaxed shadow-sm print:my-0 print:px-0 print:py-0 print:shadow-none">
+    <header class="flex flex-wrap items-end justify-between gap-6 border-b-2 border-ink pb-6">
+      <div>
+        <h1 class="font-serif text-[40px] leading-none">{profile.name}</h1>
+        <p class="mt-2 text-[17px] text-wine">{profile.role}</p>
+      </div>
+      <ul class="text-right text-[13px] text-ink/75">
+        <li>{profile.location}</li>
+        <li><a href={`mailto:${profile.email}`}>{profile.email}</a></li>
+        <li><a href={profile.links.linkedin}>{profile.links.linkedin.replace('https://www.', '')}</a></li>
+        <li><a href={profile.links.github}>{profile.links.github.replace('https://', '')}</a></li>
+      </ul>
+    </header>
+
+    <p class="mt-6 text-[15px]">{profile.intro}</p>
+
+    <section class="mt-8">
+      <h2 class="eyebrow mb-4">Experience</h2>
+      <ol class="space-y-4">
+        {experience.map((item) => (
+          <li class="grid grid-cols-[7rem_1fr] gap-4 break-inside-avoid">
+            <p class="text-ink/60">{item.period}</p>
+            <div>
+              <h3 class="font-semibold">{item.title} · {item.org}</h3>
+              <p class="text-ink/80">{item.text}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <section class="mt-8">
+      <h2 class="eyebrow mb-4">Selected projects</h2>
+      <ul class="space-y-4">
+        {featured.map((study) => (
+          <li class="break-inside-avoid">
+            <h3 class="font-semibold">{study.client} <span class="font-normal text-ink/60">— {study.platform}, {study.sector}</span></h3>
+            <p class="text-ink/80">{study.summary}</p>
+            <ul class="mt-1 list-disc pl-5 text-ink/80">
+              {study.highlights.map((highlight) => <li>{highlight}</li>)}
+            </ul>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="mt-8 break-inside-avoid">
+      <h2 class="eyebrow mb-4">Open source</h2>
+      <p class="text-ink/80">{stats.syliusCoreMerged} merged PRs to Sylius core (PHPStan raised from level 2 to 6) and {stats.externalMerged} merged PRs to other projects, including Payum, API Platform and symfony-docs.</p>
+      <p class="mt-2 text-ink/80">Author or maintainer of Sylius plugins: {plugins.map((plugin) => plugin.name).join(', ')}.</p>
+    </section>
+
+    <section class="mt-8 grid gap-8 sm:grid-cols-2 print:grid-cols-2">
+      <div class="break-inside-avoid">
+        <h2 class="eyebrow mb-4">Skills</h2>
+        <dl class="space-y-2">
+          {skills.map((skill) => (
+            <div>
+              <dt class="font-semibold">{skill.group}</dt>
+              <dd class="text-ink/80">{skill.items.join(', ')}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+      <div class="break-inside-avoid">
+        <h2 class="eyebrow mb-4">Languages</h2>
+        <dl class="space-y-2">
+          {profile.languages.map((language) => (
+            <div>
+              <dt class="font-semibold">{language.name}</dt>
+              <dd class="text-ink/80">{language.level}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    document.querySelector('[data-print]')?.addEventListener('click', () => window.print());
+  </script>
+</Layout>
+
+<style is:global>
+  @page {
+    size: A4;
+    margin: 14mm;
+  }
+  @media print {
+    body {
+      background: white;
+    }
+  }
+</style>

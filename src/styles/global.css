@@ -1,0 +1,37 @@
+@import "tailwindcss";
+@import "@fontsource-variable/fraunces";
+@import "@fontsource-variable/inter";
+
+@theme {
+  --font-serif: "Fraunces Variable", Georgia, serif;
+  --font-sans: "Inter Variable", system-ui, sans-serif;
+  --color-paper: #faf7f2;
+  --color-ink: #1c1917;
+  --color-wine: #7a1f2b;
+}
+
+@utility z-sticky {
+  z-index: 10;
+}
+
+@utility z-skip {
+  z-index: 50;
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center gap-2 rounded-full bg-wine px-6 py-3 text-[15px] font-medium text-paper transition-colors hover:bg-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-wine;
+  }
+  .btn-secondary {
+    @apply inline-flex items-center gap-2 rounded-full border border-ink/20 px-6 py-3 text-[15px] font-medium transition-colors hover:border-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-wine;
+  }
+  .eyebrow {
+    @apply text-[13px] font-medium uppercase tracking-widest text-wine;
+  }
+  .section-title {
+    @apply font-serif text-[clamp(1.75rem,3vw,2.5rem)] leading-tight;
+  }
+  .link {
+    @apply underline decoration-ink/30 underline-offset-4 transition-colors hover:text-wine hover:decoration-wine;
+  }
+}
