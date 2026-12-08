@@ -4,10 +4,12 @@ import Github from '../components/icons/Github.astro';
 import Linkedin from '../components/icons/Linkedin.astro';
 import Mail from '../components/icons/Mail.astro';
 import ArrowUpRight from '../components/icons/ArrowUpRight.astro';
-import { profile, caseStudies, plugins, infrastructure, skills, experience, now } from '../data/profile';
+import { profile, caseStudies, infrastructure, skills, experience, now } from '../data/profile';
 import { getOpenSourceStats } from '../lib/github';
+import { getPackagesStats, formatCount } from '../lib/packagist';
 
 const stats = await getOpenSourceStats();
+const packagesStats = await getPackagesStats();
 const visibleCaseStudies = caseStudies.filter((study) => import.meta.env.DEV || !study.draft);
 const nav = [
   { href: '#work', label: 'Work' },
@@ -82,7 +84,7 @@ const nav = [
       <div class="mx-auto max-w-5xl px-6 py-20">
         <p class="mb-3 text-[13px] font-medium uppercase tracking-widest text-paper/60">Open source</p>
         <h2 class="section-title mb-12">Code anyone can read</h2>
-        <dl class="grid gap-8 border-b border-paper/15 pb-14 sm:grid-cols-3">
+        <dl class="grid gap-8 border-b border-paper/15 pb-14 sm:grid-cols-2 lg:grid-cols-4">
           <div class="flex flex-col-reverse gap-2">
             <dt class="text-paper/70">merged PRs to Sylius core</dt>
             <dd class="font-serif text-[52px] leading-none">{stats.syliusCoreMerged}</dd>
@@ -95,16 +97,27 @@ const nav = [
             <dt class="text-paper/70">merged PRs to other projects</dt>
             <dd class="font-serif text-[52px] leading-none">{stats.externalMerged}</dd>
           </div>
+          {packagesStats.totalDownloads > 0 && (
+            <div class="flex flex-col-reverse gap-2">
+              <dt class="text-paper/70">installs of the packages below</dt>
+              <dd class="font-serif text-[52px] leading-none">{formatCount(packagesStats.totalDownloads)}+</dd>
+            </div>
+          )}
         </dl>
 
-        <h3 class="mt-14 mb-8 font-serif text-[24px]">Plugins I wrote and maintain</h3>
+        <h3 class="mt-14 mb-2 font-serif text-[24px]">Packages I author, maintain or contribute to</h3>
+        <p class="mb-8 text-[15px] text-paper/60">Published by Webgriffe, used by Sylius and Payum projects worldwide.</p>
         <ul class="grid gap-x-10 gap-y-2 md:grid-cols-2">
-          {plugins.map((plugin) => (
+          {packagesStats.packages.map((pkg) => (
             <li>
-              <a href={`https://github.com/${plugin.repo}`} class="group block rounded-lg py-3 transition-colors" rel="noopener" target="_blank">
-                <span class="flex items-center gap-2 font-medium underline-offset-4 group-hover:underline">Sylius {plugin.name}<ArrowUpRight class="size-[14px] opacity-60" /></span>
-                <span class="mt-1 block text-[15px] text-paper/70">{plugin.description}</span>
-                <span class="mt-1 block text-[13px] uppercase tracking-widest text-paper/50">{plugin.share}</span>
+              <a href={`https://github.com/${pkg.repo}`} class="group block rounded-lg py-3 transition-colors" rel="noopener" target="_blank">
+                <span class="flex items-center gap-2 font-medium underline-offset-4 group-hover:underline">{pkg.name}<ArrowUpRight class="size-[14px] opacity-60" /></span>
+                <span class="mt-1 block text-[15px] text-paper/70">{pkg.description}</span>
+                <span class="mt-1 flex flex-wrap gap-x-3 text-[13px] uppercase tracking-widest text-paper/50">
+                  <span>{pkg.role}</span>
+                  {pkg.downloads !== undefined && <span>{formatCount(pkg.downloads)} installs</span>}
+                  {pkg.stars ? <span>★ {pkg.stars}</span> : null}
+                </span>
               </a>
             </li>
           ))}

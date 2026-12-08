@@ -1,6 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import { profile, caseStudies, plugins, skills, experience } from '../data/profile';
+import { profile, caseStudies, packages, skills, experience } from '../data/profile';
 import { getOpenSourceStats } from '../lib/github';
 
 const stats = await getOpenSourceStats();
@@ -61,7 +61,7 @@ const featured = caseStudies.filter((study) => !study.draft);
     <section class="mt-8 break-inside-avoid">
       <h2 class="eyebrow mb-4">Open source</h2>
       <p class="text-ink/80">{stats.syliusCoreMerged} merged PRs to Sylius core (PHPStan raised from level 2 to 6) and {stats.externalMerged} merged PRs to other projects, including Payum, API Platform and symfony-docs.</p>
-      <p class="mt-2 text-ink/80">Author or maintainer of Sylius plugins: {plugins.map((plugin) => plugin.name).join(', ')}.</p>
+      <p class="mt-2 text-ink/80">Author or maintainer of: {packages.filter((pkg) => pkg.role !== 'Contributor').map((pkg) => pkg.name).join(', ')}.</p>
     </section>
 
     <section class="mt-8 grid gap-8 sm:grid-cols-2 print:grid-cols-2">

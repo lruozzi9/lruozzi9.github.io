@@ -83,21 +83,30 @@ export const caseStudies: CaseStudy[] = [
   },
 ];
 
-export type Plugin = {
+export type PackageRole = 'Author' | 'Main author' | 'Maintainer' | 'Co-maintainer' | 'Contributor';
+
+export type Package = {
   name: string;
   repo: string;
+  packagist: string;
   description: string;
-  share: string;
+  role: PackageRole;
 };
 
-export const plugins: Plugin[] = [
-  { name: 'Elasticsearch', repo: 'webgriffe/SyliusElasticsearchPlugin', description: 'Elasticsearch-powered catalog search for Sylius.', share: 'Main author' },
-  { name: 'ActiveCampaign', repo: 'webgriffe/SyliusActiveCampaignPlugin', description: 'Marketing automation: syncs customers, carts and orders with ActiveCampaign.', share: 'Main author' },
-  { name: 'Akeneo', repo: 'webgriffe/SyliusAkeneoPlugin', description: 'Imports products and catalog data from Akeneo PIM.', share: 'Maintainer' },
-  { name: 'Klarna Payments', repo: 'webgriffe/SyliusKlarnaPaymentsPlugin', description: 'Klarna checkout payment integration.', share: 'Author' },
-  { name: 'HeyLight', repo: 'webgriffe/SyliusHeyLightPlugin', description: 'HeyLight buy-now-pay-later payment integration.', share: 'Author' },
-  { name: 'Nexi', repo: 'webgriffe/SyliusNexiPlugin', description: 'Nexi payment gateway integration.', share: 'Main author' },
-  { name: 'Payum Lock Request', repo: 'webgriffe/PayumLockRequestExtension', description: 'Payum extension that locks concurrent payment requests.', share: 'Author' },
+export const packages: Package[] = [
+  { name: 'Sylius Upgrade Plugin', repo: 'webgriffe/SyliusUpgradePlugin', packagist: 'webgriffe/sylius-upgrade-plugin', description: 'Helps upgrade a Sylius app to a new version.', role: 'Contributor' },
+  { name: 'Sylius Table Rate Shipping', repo: 'webgriffe/WebgriffeSyliusTableRateShippingPlugin', packagist: 'webgriffe/sylius-table-rate-shipping-plugin', description: 'Shipping rates from weight/rate tables.', role: 'Contributor' },
+  { name: 'Sylius Akeneo Plugin', repo: 'webgriffe/SyliusAkeneoPlugin', packagist: 'webgriffe/sylius-akeneo-plugin', description: 'Imports products and catalog data from Akeneo PIM.', role: 'Maintainer' },
+  { name: 'Sylius Italian Invoiceable Order', repo: 'webgriffe/SyliusItalianInvoiceableOrderPlugin', packagist: 'webgriffe/sylius-italian-invoiceable-order-plugin', description: 'Collects the invoice data Italian merchants need at checkout.', role: 'Contributor' },
+  { name: 'Sylius Back In Stock Notification', repo: 'webgriffe/SyliusBackInStockNotificationPlugin', packagist: 'webgriffe/sylius-back-in-stock-notification-plugin', description: 'Email alerts when a product is back in stock.', role: 'Contributor' },
+  { name: 'Sylius ActiveCampaign Plugin', repo: 'webgriffe/SyliusActiveCampaignPlugin', packagist: 'webgriffe/sylius-active-campaign-plugin', description: 'Marketing automation: syncs customers, carts and orders with ActiveCampaign.', role: 'Main author' },
+  { name: 'Sylius Nexi Plugin', repo: 'webgriffe/SyliusNexiPlugin', packagist: 'webgriffe/sylius-nexi-plugin', description: 'Nexi payment gateway integration.', role: 'Main author' },
+  { name: 'Sylius Clerk Plugin', repo: 'webgriffe/SyliusClerkPlugin', packagist: 'webgriffe/sylius-clerk-plugin', description: 'Clerk.io search and recommendations for Sylius.', role: 'Co-maintainer' },
+  { name: 'Payum Lock Request Extension', repo: 'webgriffe/PayumLockRequestExtension', packagist: 'webgriffe/payum-lock-request-extension', description: 'Locks concurrent payment requests in Payum.', role: 'Author' },
+  { name: 'Sylius Elasticsearch Plugin', repo: 'webgriffe/SyliusElasticsearchPlugin', packagist: 'webgriffe/sylius-elasticsearch-plugin', description: 'Elasticsearch-powered catalog search for Sylius.', role: 'Main author' },
+  { name: 'Sylius Klarna Payments Plugin', repo: 'webgriffe/SyliusKlarnaPaymentsPlugin', packagist: 'webgriffe/sylius-klarna-payments-plugin', description: 'Klarna checkout payment integration.', role: 'Author' },
+  { name: 'Sylius HeyLight Plugin', repo: 'webgriffe/SyliusHeyLightPlugin', packagist: 'webgriffe/sylius-heylight-plugin', description: 'HeyLight buy-now-pay-later payment integration.', role: 'Author' },
+  { name: 'ESB', repo: 'webgriffe/esb', packagist: 'webgriffe/esb', description: 'Simple, beanstalkd-powered Enterprise Service Bus framework for PHP integrations.', role: 'Contributor' },
 ];
 
 export const infrastructure = {
