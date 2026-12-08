@@ -18,7 +18,7 @@ export const profile = {
     'I do my best work in teams built on trust and results rather than on counting hours. Remote or hybrid, in Italian or English.',
   ],
   personal:
-    'Off the keyboard: music, films, home-automation tinkering, mountains and sea — and a family vineyard in the Emilian countryside, where our Lambrusco comes from.',
+    'Off the keyboard: music, films, mountains and sea — and a family vineyard in the Emilian countryside, where our Lambrusco comes from.',
   languages: [
     { name: 'Italian', level: 'Native' },
     { name: 'English', level: 'Professional working proficiency' },
@@ -200,5 +200,4 @@ export const conferences = ['phpday', 'SymfonyCon', 'SyliusCon'];
 export const now = [
   { title: 'AI-assisted development', text: 'Working with coding agents every day, and learning how models work under the hood.' },
   { title: 'FrankenPHP', text: 'Testing worker mode on real Symfony apps, waiting for platform and APM support before production.' },
-  { title: 'Nanoleaf × Spotify', text: 'A side project to sync the light panels at home with the music that’s playing.' },
 ];
