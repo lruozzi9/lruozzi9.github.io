@@ -1,0 +1,25 @@
+---
+interface Props {
+  id: string;
+  index: number;
+  question: string;
+  answer: string;
+  tone?: 'paper' | 'ink' | 'wine';
+}
+
+const { id, index, question, answer, tone = 'paper' } = Astro.props;
+const toneClass = {
+  paper: 'border-t border-ink/10',
+  ink: 'bg-ink text-paper',
+  wine: 'bg-wine text-paper',
+}[tone];
+const number = String(index).padStart(2, '0');
+---
+<section id={id} class:list={['scroll-mt-6', toneClass]} aria-labelledby={`${id}-question`}>
+  <div class="mx-auto max-w-5xl px-6 py-20">
+    <p class:list={['mb-3 text-[13px] font-medium tracking-widest', tone === 'paper' ? 'text-wine' : 'text-paper/60']} aria-hidden="true">{number}</p>
+    <h2 id={`${id}-question`} class="section-title max-w-3xl">{question}</h2>
+    <p class:list={['mt-5 max-w-3xl font-serif text-[22px] leading-snug', tone === 'paper' ? 'text-ink/80' : 'text-paper/85']}>{answer}</p>
+    <slot />
+  </div>
+</section>

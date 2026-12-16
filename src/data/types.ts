@@ -21,14 +21,22 @@ export type Experience = {
   stack: string[];
 };
 
+export type QuestionId = 'what' | 'work' | 'proof' | 'beyond' | 'how' | 'curious' | 'personal' | 'contact';
+
+export type Question = {
+  question: string;
+  answer: string;
+  points?: string[];
+};
+
 export type Content = {
   meta: { description: string; cvDescription: string };
   role: string;
   location: string;
   headline: string;
   intro: string;
-  about: string[];
-  personal: string;
+  questions: Record<QuestionId, Question>;
+  architecture: string;
   languages: { name: string; level: string }[];
   caseStudies: CaseStudy[];
   packageDescriptions: Record<string, string>;
@@ -41,22 +49,12 @@ export type Content = {
 export type Ui = {
   languageName: string;
   switchLabel: string;
-  nav: { work: string; openSource: string; experience: string; cv: string };
-  cta: { contact: string; work: string };
-  sections: {
-    about: string;
-    workEyebrow: string;
-    work: string;
-    openSourceEyebrow: string;
-    openSource: string;
-    infrastructureEyebrow: string;
-    infrastructure: string;
-    experienceEyebrow: string;
-    experience: string;
-    toolbox: string;
-    now: string;
-    contact: string;
-  };
+  cvLabel: string;
+  cta: { contact: string; cv: string };
+  questionsLabel: string;
+  fullCareer: string;
+  photoAlt: string;
+  toolbox: string;
   stats: { syliusCore: string; phpstan: string; external: string; installs: string };
   packagesTitle: string;
   packagesSubtitle: string;

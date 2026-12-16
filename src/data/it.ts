@@ -8,17 +8,57 @@ export const content: Content = {
   },
   role: 'Backend & DevOps engineer',
   location: 'Reggio Emilia',
-  headline: 'Costruisco e‑commerce veloci, integrati e facili da gestire.',
+  headline: 'Costruisco e‑commerce su misura con Sylius e Shopware, e contribuisco all’open source su cui girano.',
   intro:
     'Dieci anni di PHP, da Symfony a Sylius e Shopware. Replatforming, integrazioni con ERP e PIM, infrastruttura cloud immutabile e, lungo la strada, tanto open source.',
-  about: [
-    'Sono sviluppatore in Webgriffe, un’agenzia italiana che realizza e-commerce B2B e B2C su misura. Porto i vecchi negozi online su piattaforme moderne, li collego ai sistemi che li circondano (ERP, PIM, CRM, BI, email marketing) e mi occupo dell’infrastruttura su cui girano.',
-    'Tengo molto alla struttura del codice. Quando il progetto lo permette seguo il Domain-Driven Design e l’architettura esagonale: il dominio è PHP puro, indipendente dal framework e coperto da unit test, mentre Symfony, Doctrine e i servizi esterni stanno ai margini come adapter. Analisi statica e refactoring automatico lo mantengono così nel tempo.',
-    'Mi piacciono le scelte pragmatiche: lo strumento più semplice che risolve il problema, misurabile e manutenibile. Oggi gli agenti AI fanno parte del mio lavoro quotidiano, e l’AI applicata è la direzione in cui voglio crescere.',
-    'Lavoro al meglio in team basati su fiducia e risultati, non sul conteggio delle ore. Da remoto o in modalità ibrida, in italiano o in inglese.',
-  ],
-  personal:
-    'Lontano dalla tastiera: musica, film, montagna e mare, e una vigna di famiglia nella campagna emiliana, da cui nasce il nostro Lambrusco.',
+  questions: {
+    what: {
+      question: 'Cosa fai?',
+      answer: 'Sviluppo il backend di e-commerce B2B e B2C in PHP: da circa dieci anni, in Webgriffe dal 2020.',
+      points: [
+        'Sylius, Shopware 6 e Symfony.',
+        'Replatforming (per esempio da Magento a Shopware) e integrazioni con ERP, PIM, CRM, BI ed email marketing.',
+        'Mi occupo io del rapporto con i clienti: call, raccolta dei requisiti e supporto. Su alcuni progetti sono technical lead.',
+        'Lavoro attivamente su 3–4 progetti alla volta e ne mantengo circa una decina.',
+      ],
+    },
+    work: {
+      question: 'Su cosa hai lavorato?',
+      answer: 'Tra i progetti che seguo, tre esempi di lavoro molto diverso: un replatforming, un B2B complesso e un B2C molto integrato.',
+    },
+    proof: {
+      question: 'Dove posso verificarlo?',
+      answer: 'Su GitHub: ho contribuito a Sylius core e sono autore o maintainer di diversi plugin open source.',
+    },
+    beyond: {
+      question: 'Cosa sai fare oltre al codice?',
+      answer: 'Mi occupo anche di infrastruttura e rilasci: server immutabili, CI/CD e monitoraggio.',
+    },
+    how: {
+      question: 'Come lavori?',
+      answer: 'A stretto contatto con i clienti, traducendo le loro richieste in soluzioni concrete, e con gli agenti AI come parte quotidiana del lavoro.',
+      points: [
+        'Dalla raccolta dei requisiti al supporto in produzione, il cliente ha sempre lo stesso interlocutore.',
+        'Metodo agile, flusso a ticket e code review.',
+        'Lavoro bene in autonomia e da remoto, in italiano o in inglese.',
+        'Uso ogni giorno agenti AI per esplorare, scrivere, testare e revisionare il codice.',
+      ],
+    },
+    curious: {
+      question: 'Cosa ti incuriosisce adesso?',
+      answer: 'L’AI applicata allo sviluppo software, e tutto quello che sta oltre PHP.',
+    },
+    personal: {
+      question: 'Chi sei lontano dalla tastiera?',
+      answer: 'Musica, film, montagna e mare, e una vigna di famiglia nella campagna emiliana, da cui nasce il nostro Lambrusco.',
+    },
+    contact: {
+      question: 'Come ti contatto?',
+      answer: 'Scrivimi un’email: rispondo sempre volentieri, anche solo per parlare di codice.',
+    },
+  },
+  architecture:
+    'Quando il progetto lo permette seguo il Domain-Driven Design e l’architettura esagonale: il dominio è PHP puro, indipendente dal framework e coperto da unit test, mentre Symfony, Doctrine e i servizi esterni stanno ai margini come adapter. Analisi statica e refactoring automatico lo mantengono così nel tempo.',
   languages: [
     { name: 'Italiano', level: 'Madrelingua' },
     { name: 'Inglese', level: 'Professionale' },
@@ -32,7 +72,7 @@ export const content: Content = {
       summary:
         'Replatforming di un e-commerce di moda internazionale da Magento a Shopware 6, in un team di due sviluppatori backend e uno frontend. Ho adattato la piattaforma ai processi del merchant e ho supportato il porting del tema originale.',
       highlights: [
-        'Un plugin riutilizzabile per le promozioni a catalogo, che Shopware non offre nativamente, costruito sul Rule Builder. Un hash delle promozioni attive permette a un cron frequente di non fare nulla se niente è cambiato; il ricalcolo dei prezzi gira in asincrono, a batch, su Symfony Messenger.',
+        'Un plugin riutilizzabile per le promozioni a catalogo, che Shopware non offre nativamente.',
         'Calcolo automatico del prezzo Omnibus, richiesto dalla normativa europea sui prezzi.',
         'Storefront e back office più veloci per gli operatori del merchant.',
       ],
@@ -111,10 +151,10 @@ export const content: Content = {
       org: 'Webgriffe',
       orgUrl: 'https://www.webgriffe.com',
       summary:
-        'Agenzia italiana che realizza e-commerce B2B e B2C su misura. Non ci sono project manager: sono gli sviluppatori a gestire il rapporto con il cliente, dalla prima call alla messa in produzione.',
+        'Agenzia italiana che realizza e-commerce B2B e B2C su misura.',
       highlights: [
-        '10–15 progetti e-commerce negli anni, molti seguiti in parallelo.',
-        'Referente principale per i clienti: call, raccolta dei requisiti e aggiornamenti.',
+        'Lavoro attivo su 3–4 progetti alla volta, e manutenzione di circa una decina.',
+        'Mi occupo del rapporto con i clienti: call, raccolta dei requisiti e aggiornamenti.',
         'Technical lead su alcuni progetti, con la responsabilità dell’architettura e delle scelte tecniche.',
         'Supporto in produzione in orario lavorativo: monitoraggio e gestione degli incidenti.',
         'Metodo agile, con flusso di lavoro a ticket.',
@@ -162,22 +202,12 @@ export const content: Content = {
 export const ui: Ui = {
   languageName: 'Italiano',
   switchLabel: 'Read in English',
-  nav: { work: 'Progetti', openSource: 'Open source', experience: 'Esperienze', cv: 'CV' },
-  cta: { contact: 'Contattami', work: 'Guarda i progetti' },
-  sections: {
-    about: 'Chi sono',
-    workEyebrow: 'Casi studio',
-    work: 'Progetti selezionati',
-    openSourceEyebrow: 'Open source',
-    openSource: 'Codice che chiunque può leggere',
-    infrastructureEyebrow: 'Infrastruttura',
-    infrastructure: 'Server come codice',
-    experienceEyebrow: 'Percorso',
-    experience: 'Esperienze',
-    toolbox: 'Strumenti',
-    now: 'Adesso',
-    contact: 'Hai un progetto, o un team in cui potrei inserirmi? Parliamone.',
-  },
+  cvLabel: 'CV',
+  cta: { contact: 'Scrivimi', cv: 'Leggi il CV' },
+  questionsLabel: 'Domande',
+  fullCareer: 'Il percorso completo nel CV',
+  photoAlt: 'Lorenzo Ruozzi',
+  toolbox: 'Strumenti',
   stats: {
     syliusCore: 'PR accettate in Sylius core',
     phpstan: 'livello PHPStan alzato su Sylius',

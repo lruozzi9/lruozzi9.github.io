@@ -8,17 +8,57 @@ export const content: Content = {
   },
   role: 'Backend & DevOps engineer',
   location: 'Reggio Emilia, Italy',
-  headline: 'I build e‑commerce that is fast, integrated and easy to run.',
+  headline: 'I build tailored e‑commerce on Sylius and Shopware, and contribute to the open source they run on.',
   intro:
     'Ten years of PHP, from Symfony to Sylius and Shopware. Replatforming, ERP and PIM integrations, immutable cloud infrastructure — and a steady stream of open source along the way.',
-  about: [
-    'I’m a software developer at Webgriffe, an Italian agency building tailored B2B and B2C e-commerce. I move old stores to modern platforms, connect them to the systems around them — ERP, PIM, CRM, BI, email marketing — and take care of the infrastructure they run on.',
-    'I care about how code is shaped. Where the project allows it I follow Domain-Driven Design and a hexagonal architecture: the domain is plain PHP, independent from any framework and covered by unit tests, while Symfony, Doctrine and external services live at the edges as adapters. Static analysis and automated refactoring keep it that way over time.',
-    'I like pragmatic choices: the simplest tool that solves the problem, measured and maintainable. These days AI coding agents are part of my daily work, and applied AI is where I want to grow next.',
-    'I do my best work in teams built on trust and results rather than on counting hours. Remote or hybrid, in Italian or English.',
-  ],
-  personal:
-    'Off the keyboard: music, films, mountains and sea — and a family vineyard in the Emilian countryside, where our Lambrusco comes from.',
+  questions: {
+    what: {
+      question: 'What do you do?',
+      answer: 'I build the backend of B2B and B2C e-commerce in PHP: about ten years of it, at Webgriffe since 2020.',
+      points: [
+        'Sylius, Shopware 6 and Symfony.',
+        'Replatforming (for example from Magento to Shopware) and integrations with ERP, PIM, CRM, BI and email marketing.',
+        'I handle the relationship with clients: calls, requirements and support. On some projects I’m the technical lead.',
+        'I actively work on 3–4 projects at a time and maintain about ten more.',
+      ],
+    },
+    work: {
+      question: 'What have you worked on?',
+      answer: 'Among the projects I follow, three examples of very different work: a replatforming, a complex B2B store and a heavily integrated B2C one.',
+    },
+    proof: {
+      question: 'Where can I check?',
+      answer: 'On GitHub: I’ve contributed to Sylius core, and I author or maintain several open-source plugins.',
+    },
+    beyond: {
+      question: 'What do you do beyond the code?',
+      answer: 'I also take care of infrastructure and delivery: immutable servers, CI/CD and monitoring.',
+    },
+    how: {
+      question: 'How do you work?',
+      answer: 'Close to the client, turning requests into concrete solutions, with AI coding agents as part of my everyday work.',
+      points: [
+        'From gathering requirements to production support, clients deal with the same person.',
+        'Agile, ticket-based workflow with code review.',
+        'I work well autonomously and remotely, in Italian or English.',
+        'I use AI coding agents every day to explore, write, test and review code.',
+      ],
+    },
+    curious: {
+      question: 'What are you curious about right now?',
+      answer: 'AI applied to software development, and everything beyond PHP.',
+    },
+    personal: {
+      question: 'Who are you off the keyboard?',
+      answer: 'Music, films, mountains and sea — and a family vineyard in the Emilian countryside, where our Lambrusco comes from.',
+    },
+    contact: {
+      question: 'How can I reach you?',
+      answer: 'Send me an email: I’m always happy to reply, even just to talk about code.',
+    },
+  },
+  architecture:
+    'Where the project allows it I follow Domain-Driven Design and a hexagonal architecture: the domain is plain PHP, independent from any framework and covered by unit tests, while Symfony, Doctrine and external services live at the edges as adapters. Static analysis and automated refactoring keep it that way over time.',
   languages: [
     { name: 'Italian', level: 'Native' },
     { name: 'English', level: 'Professional working proficiency' },
@@ -32,7 +72,7 @@ export const content: Content = {
       summary:
         'Replatforming of an international fashion store from Magento to Shopware 6, in a team of two backend and one frontend developer. I adapted the platform to the merchant’s workflows and helped port the original theme.',
       highlights: [
-        'Built a reusable catalog-promotion plugin — a feature Shopware lacks natively — on top of the Rule Builder. A hash of the active promotions lets a frequent cron skip work when nothing changed; repricing runs asynchronously in batches on Symfony Messenger.',
+        'A reusable catalog-promotion plugin, a feature Shopware lacks natively.',
         'Automatic Omnibus price calculation, required by EU pricing rules.',
         'Faster storefront and back office for the merchant’s operators.',
       ],
@@ -111,10 +151,10 @@ export const content: Content = {
       org: 'Webgriffe',
       orgUrl: 'https://www.webgriffe.com',
       summary:
-        'Italian agency building tailored B2B and B2C e-commerce. There are no project managers: developers own the relationship with the client, from the first call to production.',
+        'Italian agency building tailored B2B and B2C e-commerce.',
       highlights: [
-        '10–15 e-commerce projects over the years, several of them followed in parallel.',
-        'Main point of contact for clients: calls, requirements and follow-ups.',
+        'Active work on 3–4 projects at a time, and maintenance of about ten more.',
+        'I handle the relationship with clients: calls, requirements and follow-ups.',
         'Technical lead on some projects, responsible for architecture and technical decisions.',
         'Production support during business hours: monitoring and incident response.',
         'Agile, ticket-based workflow.',
@@ -162,22 +202,12 @@ export const content: Content = {
 export const ui: Ui = {
   languageName: 'English',
   switchLabel: 'Leggi in italiano',
-  nav: { work: 'Work', openSource: 'Open source', experience: 'Experience', cv: 'CV' },
-  cta: { contact: 'Get in touch', work: 'See my work' },
-  sections: {
-    about: 'About',
-    workEyebrow: 'Case studies',
-    work: 'Selected work',
-    openSourceEyebrow: 'Open source',
-    openSource: 'Code anyone can read',
-    infrastructureEyebrow: 'Infrastructure',
-    infrastructure: 'Servers as code',
-    experienceEyebrow: 'Career',
-    experience: 'Experience',
-    toolbox: 'Toolbox',
-    now: 'Now',
-    contact: 'Have a project or a team I’d fit in? Let’s talk.',
-  },
+  cvLabel: 'CV',
+  cta: { contact: 'Get in touch', cv: 'Read my CV' },
+  questionsLabel: 'Questions',
+  fullCareer: 'Full career on my CV',
+  photoAlt: 'Lorenzo Ruozzi',
+  toolbox: 'Toolbox',
   stats: {
     syliusCore: 'merged PRs to Sylius core',
     phpstan: 'PHPStan level raised on Sylius',
